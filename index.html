@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🚀 Smart Kanban</h1>
+
+        <div class="controls">
+            <input type="text" id="search" placeholder="Search task...">
+            <button id="addTaskBtn">+ Add Task</button>
+            <button id="themeToggle">🌙</button>
+            <button onclick="exportBoard()">⬇ Export</button>
+            <input type="file" id="importFile" hidden>
+            <button onclick="document.getElementById('importFile').click()">⬆ Import</button>
+        </div>
+    </header>
+
+    <div class="board">
+
+        <div class="column">
+            <h2>To Do (<span id="todo-count">0</span>)</h2>
+            <div class="task-list" id="todo"></div>
+        </div>
+
+        <div class="column">
+            <h2>In Progress (<span id="progress-count">0</span>)</h2>
+            <div class="task-list" id="progress"></div>
+        </div>
+
+        <div class="column">
+            <h2>Done (<span id="done-count">0</span>)</h2>
+            <div class="task-list" id="done"></div>
+        </div>
+
+    </div>
+
+    <div class="modal hidden" id="taskModal">
+        <div class="modal-content">
+            <h3>Create Task</h3>
+            <input type="text" id="taskTitle" placeholder="Task title">
+            <textarea id="taskDesc" placeholder="Description"></textarea>
+
+            <label>Priority</label>
+            <select id="taskPriority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <label>Due Date</label>
+            <input type="date" id="taskDate">
+
+            <label>Subtasks (comma separated)</label>
+            <input type="text" id="taskSubtasks" placeholder="Design,Code,Test">
+
+            <button id="createTask">Create Task</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

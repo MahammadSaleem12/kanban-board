@@ -1,0 +1,196 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Segoe UI, sans-serif
+}
+
+body {
+    background: #f1f5f9
+}
+
+header {
+    background: #0f172a;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+input,
+textarea,
+select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 100%
+}
+
+button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s
+}
+
+button:hover {
+    background: #2563eb;
+    transform: scale(1.05)
+}
+
+.board {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    height: calc(100vh - 70px)
+}
+
+.column {
+    background: #e2e8f0;
+    flex: 1;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px
+}
+
+/* TASK */
+.task {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+    animation: fade .25s
+}
+
+.task:hover {
+    transform: translateY(-3px)
+}
+
+.task strong {
+    outline: none;
+    display: block;
+    margin-bottom: 4px
+}
+
+.low {
+    border-left: 6px solid #22c55e
+}
+
+.medium {
+    border-left: 6px solid #f59e0b
+}
+
+.high {
+    border-left: 6px solid #ef4444
+}
+
+.overdue {
+    background: #fee2e2 !important
+}
+
+/* SUBTASK */
+.subtask {
+    font-size: 13px;
+    display: flex;
+    gap: 5px
+}
+
+/* PROGRESS */
+.progress {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 8px;
+    margin: 6px 0;
+    overflow: hidden
+}
+
+.progress div {
+    height: 100%;
+    background: #22c55e
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(3px)
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: pop .2s
+}
+
+.hidden {
+    display: none
+}
+
+/* DARK MODE */
+.dark body {
+    background: #020617
+}
+
+.dark .column {
+    background: #1e293b;
+    color: white
+}
+
+.dark .task {
+    background: #334155;
+    color: white
+}
+
+.dark header {
+    background: #020617
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.7);
+        opacity: 0
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1
+    }
+}
